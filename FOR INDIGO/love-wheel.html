@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Every One of Them Is True</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    .side-back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 999;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      color: #9668c7;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(154, 126, 214, 0.14);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .side-back-btn:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 6px 16px rgba(154, 126, 214, 0.22);
+    }
+
+    .side-back-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 480px) {
+      .side-back-btn {
+        top: 16px;
+        left: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 0.92rem;
+      }
+    }
+
+
+    :root {
+      --bg-base: #efe7ff;
+      --dot-color: rgba(154, 126, 214, 0.28);
+      --lavender: #c7b8f5;
+      --pink: #f6c6e0;
+      --accent-dark: #b455a6;
+      --btn-grad: linear-gradient(90deg, #9d6be3 0%, #cf6eb7 100%);
+      --text-script: #8b55b8;
+      --text-heading: #1c1033;
+      --text-muted: #9886b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 56px;
+      color: #3a2d4d;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Top Header Section */
+    .intro-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      color: var(--text-script);
+      margin-bottom: 14px;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(139, 85, 184, 0.12);
+      margin-bottom: 20px;
+    }
+
+    .top-badge .heart-icon {
+      color: #f48fb1;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .top-badge span:last-child {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #7c4db8;
+      text-transform: uppercase;
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-heading);
+      margin-bottom: 12px;
+      max-width: 380px;
+    }
+
+    .top-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      color: var(--text-script);
+      margin-bottom: 18px;
+    }
+
+    /* Wheel */
+    .wheel-stage {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid var(--accent-dark);
+      filter: drop-shadow(0 2px 4px rgba(120, 50, 120, 0.2));
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 12px 30px rgba(125, 86, 186, 0.16);
+      transition: transform 4.2s cubic-bezier(0.17, 0.85, 0.2, 1);
+    }
+
+    .center-hub {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #cf6eb7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(140, 70, 140, 0.18);
+      font-size: 1.35rem;
+      color: #c558a8;
+      user-select: none;
+    }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-block;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(169, 92, 186, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-pill:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(169, 92, 186, 0.36);
+    }
+
+    .btn-pill:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-pill:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .spin-btn {
+      padding: 15px 38px;
+      font-size: 0.92rem;
+    }
+
+    .result-banner {
+      margin-top: 16px;
+      min-height: 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #7d47a8;
+    }
+
+    /* Bottom Letter Section */
+    .next-section {
+      margin-top: 44px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .up-next-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .letter-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
+      color: var(--text-script);
+      margin-bottom: 22px;
+    }
+
+    .letter-btn {
+      width: 100%;
+      max-width: 440px;
+      padding: 16px 28px;
+      font-size: 0.95rem;
+    }
+    
+  </style>
+</head>
+<body>
+    <a href="gallery.html" class="side-back-btn" aria-label="Go back">←</a>
+  <main class="page-wrapper">
+    <!-- Bagong Header Section -->
+    <p class="intro-script">reasons i like you, Indigo</p>
+
+    <div class="top-badge">
+      <span class="heart-icon" aria-hidden="true">♥</span>
+      <span>SPIN THE WHEEL</span>
+    </div>
+
+    <h1 class="main-title">pick a reason, any reason</h1>
+    <p class="top-caption">every one of them is true ♡</p>
+
+    <!-- Wheel -->
+    <div class="wheel-stage">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheelCanvas" width="680" height="680"></canvas>
+      <div class="center-hub" aria-hidden="true">♡</div>
+    </div>
+
+    <button id="spinBtn" class="btn-pill spin-btn" type="button">SPIN IT 🌸</button>
+    <p id="resultText" class="result-banner" aria-live="polite"></p>
+
+    <!-- Bottom Letter Link -->
+    <section class="next-section">
+      <span class="up-next-label">UP NEXT ↓</span>
+      <p class="letter-script">next — a letter I wrote for you →</p>
+      <a href="letter.html" class="btn-pill letter-btn">READ MY LETTER</a>
+    </section>
+  </main>
+
+  <script>
+    const slices = [
+      { lines: ["your eyes.", "your eyebrow", "everything with you"], color: "#c7b8f5" },
+      { lines: ["your", "sweet voice", "and gentle voice"], color: "#f6c6e0" },
+      { lines: ["your laugh", "is my", "favourite"], color: "#c7b8f5" },
+      { lines: ["the way", "you", "care me"], color: "#f6c6e0" },
+      { lines: ["the way", "you talk", "me"], color: "#c7b8f5" },
+      { lines: ["i like", "how you", "treat me"], color: "#f6c6e0" }
+    ];
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const resultText = document.getElementById("resultText");
+
+    const size = canvas.width;
+    const radius = size / 2;
+    const numSlices = slices.length;
+    const arcAngle = (Math.PI * 2) / numSlices;
+
+    function drawWheel() {
+      ctx.clearRect(0, 0, size, size);
+
+      slices.forEach((slice, index) => {
+        const startAngle = -Math.PI / 2 - arcAngle / 2 + index * arcAngle;
+        const endAngle = startAngle + arcAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(radius, radius);
+        ctx.arc(radius, radius, radius - 4, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = slice.color;
+        ctx.fill();
+
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(radius, radius);
+        ctx.rotate(startAngle + arcAngle / 2);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#2d223d";
+        ctx.font = "600 25px 'Plus Jakarta Sans', sans-serif";
+
+        const lineHeight = 30;
+        const totalHeight = (slice.lines.length - 1) * lineHeight;
+        const textRadius = radius * 0.63;
+
+        slice.lines.forEach((line, i) => {
+          const yOffset = -totalHeight / 2 + i * lineHeight;
+          ctx.fillText(line, textRadius, yOffset);
+        });
+        ctx.restore();
+      });
+    }
+
+    drawWheel();
+
+    let currentRotation = 0;
+    let isSpinning = false;
+
+    spinBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      resultText.textContent = "";
+
+      const chosenIndex = Math.floor(Math.random() * numSlices);
+      const sliceDeg = 360 / numSlices;
+      const targetSliceCenter = chosenIndex * sliceDeg;
+      const extraSpins = 360 * 6;
+      const jitter = (Math.random() - 0.5) * (sliceDeg * 0.45);
+
+      const normalizedCurrent = ((currentRotation % 360) + 360) % 360;
+      const desiredMod = ((-targetSliceCenter + jitter) % 360 + 360) % 360;
+      let delta = desiredMod - normalizedCurrent;
+      if (delta > 0) delta -= 360;
+
+      currentRotation += -extraSpins + delta;
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        resultText.textContent = slices[chosenIndex].lines.join(" ");
+        isSpinning = false;
+        spinBtn.disabled = false;
+      }, 4250);
+    });
+  </script>
+</body>
+</html>

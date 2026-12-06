@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song that i remember you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    .side-back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 999;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      color: #9668c7;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(154, 126, 214, 0.14);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .side-back-btn:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 6px 16px rgba(154, 126, 214, 0.22);
+    }
+
+    .side-back-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 480px) {
+      .side-back-btn {
+        top: 16px;
+        left: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 0.92rem;
+      }
+    }
+
+    :root {
+      --bg-base: #efe7ff;
+      --dot-color: rgba(154, 126, 214, 0.28);
+      --text-script: #8b55b8;
+      --text-heading: #1c1033;
+      --text-muted: #9886b8;
+      --purple-btn: #7c4ddb;
+      --btn-grad: linear-gradient(90deg, #9d6be3 0%, #cf6eb7 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 60px;
+      color: #3a2d4d;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .top-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--text-script);
+      margin-bottom: 14px;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(139, 85, 184, 0.12);
+      margin-bottom: 24px;
+    }
+
+    .top-badge .heart-icon {
+      color: #f48fb1;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .top-badge span:last-child {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #7c4db8;
+      text-transform: uppercase;
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.65rem;
+      font-weight: 800;
+      line-height: 1.14;
+      color: var(--text-heading);
+      margin-bottom: 14px;
+      max-width: 480px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: #5b4d70;
+      margin-bottom: 34px;
+    }
+
+    /* Music Player Card */
+    .player-card {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 22px 26px;
+      box-shadow: 0 18px 42px rgba(133, 92, 189, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    /* Spotify-style Spinning Disc Cover */
+    .album-disc-wrap {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2a1d3d 18%, #54377a 19%, #231736 42%, #4a2f6e 43%, #1e132e 72%, #3a2359 73%, #1a1029 100%);
+      padding: 10px;
+      box-shadow: 0 8px 18px rgba(76, 42, 128, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .album-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      animation: spinDisc 7s linear infinite;
+      animation-play-state: paused;
+      will-change: transform;
+    }
+
+    .album-disc-wrap.playing .album-photo {
+      animation-play-state: running;
+    }
+
+    /* Center vinyl spindle hole */
+    .album-disc-wrap::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #2b1b42;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    @keyframes spinDisc {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .track-info {
+      flex: 1;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .track-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .track-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #8c5cc2;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #efe6fb;
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9d6be3 0%, #cf6eb7 100%);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: #7c6d91;
+    }
+
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: var(--purple-btn);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(124, 77, 219, 0.32);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+      background: #6c3ec9;
+      box-shadow: 0 10px 24px rgba(124, 77, 219, 0.4);
+    }
+
+    .play-btn:active {
+      transform: scale(0.97);
+    }
+
+    .play-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .humming-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      color: var(--text-script);
+      margin-bottom: 38px;
+    }
+
+    /* Next Section */
+    .next-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .up-next-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .next-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
+      color: var(--text-script);
+      margin-bottom: 22px;
+    }
+
+    .btn-pill {
+      display: inline-block;
+      text-decoration: none;
+      width: 100%;
+      max-width: 440px;
+      padding: 17px 28px;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(169, 92, 186, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(169, 92, 186, 0.36);
+    }
+
+    @media (max-width: 480px) {
+      .main-title {
+        font-size: 2.1rem;
+      }
+      .player-card {
+        padding: 18px;
+        gap: 14px;
+      }
+      .album-disc-wrap {
+        width: 62px;
+        height: 62px;
+        padding: 8px;
+      }
+      
+    }
+  </style>
+</head>
+<body>
+    <a href="index.html" class="side-back-btn" aria-label="Go back">←</a>
+  <main class="page-wrapper">
+    <p class="top-script">song</p>
+
+    <div class="top-badge">
+      <span class="heart-icon" aria-hidden="true">♥</span>
+      <span>PRESS PLAY</span>
+    </div>
+
+    <p class="subtitle">press play, close your eyes — I'll be there too.</p>
+
+    <!-- Player Card -->
+    <div class="player-card">
+      <div id="albumDisc" class="album-disc-wrap" aria-hidden="true">
+        <img class="album-photo" src="indi.jpg" alt="Kinza album disc cover" />
+      </div>
+
+      <div class="track-info">
+        <h2 class="track-title">I Wanna Grow Old With You</h2>
+
+        <div id="progressBar" class="progress-bar" role="slider" aria-label="Song progress" tabindex="0">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="durationTime">4:08</span>
+        </div>
+      </div>
+
+      <button id="playPauseBtn" class="play-btn" type="button" aria-label="Play song">
+        <svg id="playIcon" viewBox="0 0 24 24">
+          <polygon points="7,4 20,12 7,20" />
+        </svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" style="display: none;">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ilagay ang exact MP3 filename mo sa src -->
+    <audio id="audioPlayer" src="song.mp3.m4a" preload="metadata"></audio>
+
+    <p class="humming-script">I'll be humming this until I see you , Indigo ♡</p>
+
+    <section class="next-section">
+      <span class="up-next-label">UP NEXT ↓</span>
+      <p class="next-script">next — a few of my favourite yous →</p>
+      <a href="gallery.html" class="btn-pill">SEE YOUR PICTURES </a>
+    </section>
+  </main>
+
+  <script>
+    const audio = document.getElementById("audioPlayer");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const albumDisc = document.getElementById("albumDisc");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationTimeEl = document.getElementById("durationTime");
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    audio.addEventListener("loadedmetadata", () => {
+      durationTimeEl.textContent = formatTime(audio.duration);
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().catch(() => {
+        });
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", () => {
+      playIcon.style.display = "none";
+      pauseIcon.style.display = "block";
+      albumDisc.classList.add("playing");
+      playPauseBtn.setAttribute("aria-label", "Pause song");
+    });
+
+    audio.addEventListener("pause", () => {
+      playIcon.style.display = "block";
+      pauseIcon.style.display = "none";
+      albumDisc.classList.remove("playing");
+      playPauseBtn.setAttribute("aria-label", "Play song");
+    });
+
+    audio.addEventListener("ended", () => {
+      albumDisc.classList.remove("playing");
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      progressFill.style.width = `${pct}%`;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    progressBar.addEventListener("click", (e) => {
+      if (!audio.duration) return;
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+      audio.currentTime = ratio * audio.duration;
+    });
+  </script>
+</body>
+</html>

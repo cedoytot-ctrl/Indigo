@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Letter For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    .side-back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 999;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      color: #9668c7;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(154, 126, 214, 0.14);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .side-back-btn:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 6px 16px rgba(154, 126, 214, 0.22);
+    }
+
+    .side-back-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 480px) {
+      .side-back-btn {
+        top: 16px;
+        left: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 0.92rem;
+      }
+    }
+
+
+    :root {
+      --bg-base: #efe7ff;
+      --dot-color: rgba(154, 126, 214, 0.28);
+      --text-script: #8b55b8;
+      --text-body: #4a4258;
+      --text-muted: #9886b8;
+      --btn-grad: linear-gradient(90deg, #9d6be3 0%, #cf6eb7 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 20px 64px;
+      color: var(--text-body);
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--text-script);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    /* Main White Letter Card */
+    .letter-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 32px;
+      padding: 40px 36px 44px;
+      box-shadow: 0 18px 45px rgba(133, 92, 189, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .card-subtitle {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #8c5cc2;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.75rem;
+      font-weight: 600;
+      color: #8349b5;
+      line-height: 1.15;
+    }
+
+    /* Dividers */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 0;
+      border-top: 2px dashed #decbf7;
+    }
+
+    .divider-icon {
+      color: #b88ce8;
+      font-size: 1rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .divider.pink .divider-line {
+      border-top-color: #f5b8d9;
+    }
+
+    .divider.pink .divider-icon {
+      color: #f48fb1;
+      font-size: 0.95rem;
+    }
+
+    /* Letter Body Paragraphs */
+    .letter-body p {
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--text-body);
+      margin-bottom: 22px;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 3 Sticker Cards */
+    .sticker-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 26px 0;
+    }
+
+    .sticker-box {
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 6px 18px rgba(139, 85, 184, 0.08);
+      border: 1px solid #f4ecff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .sticker-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Sign-off */
+    .sign-off {
+      margin-top: 8px;
+    }
+
+    .sign-off-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.85rem;
+      color: var(--text-script);
+      margin-bottom: 6px;
+    }
+
+    .sign-off-sender {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #8c5cc2;
+      text-transform: uppercase;
+    }
+
+    /* Bottom Next Section */
+    .next-section {
+      margin-top: 44px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .up-next-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .next-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
+      color: var(--text-script);
+      margin-bottom: 22px;
+    }
+
+    .btn-pill {
+      display: inline-block;
+      text-decoration: none;
+      width: 100%;
+      max-width: 440px;
+      padding: 17px 28px;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(169, 92, 186, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(169, 92, 186, 0.36);
+    }
+
+    @media (max-width: 440px) {
+      .letter-card {
+        padding: 32px 22px 36px;
+      }
+      .card-title {
+        font-size: 2.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    <a href="love-wheel.html" class="side-back-btn" aria-label="Go back">←</a>
+  <main class="page-wrapper">
+    <p class="top-script">a letter for Indigo</p>
+
+    <article class="letter-card">
+      <header class="card-header">
+        <p class="card-subtitle">♡ A LETTER FOR INDIGO ♡</p>
+        <h1 class="card-title">Indigo, my kwashiiee,</h1>
+      </header>
+
+      <div class="divider" aria-hidden="true">
+        <span class="divider-icon">❀</span>
+        <span class="divider-line"></span>
+        <span class="divider-icon">❀</span>
+      </div>
+
+      <div class="letter-body">
+        <p>
+          I've never been great with saying big things out loud, so I made you this
+          instead a song, a few pictures, and everything I've been meaning to tell
+          you.
+        </p>
+
+        <div class="sticker-row">
+          <div class="sticker-box">
+            <img src="dog-flower-B2zvrTA3.png" alt="Cute dog holding a pink flower" />
+          </div>
+          <div class="sticker-box">
+            <img src="kawaii-cat-CO5wZa_9.png" alt="Cute cat licking lips and pointing" />
+          </div>
+          <div class="sticker-box">
+            <img src="tulips-card-C_yS_AOT.png" alt="Pink tulips bouquet with I love you the most text" />
+          </div>
+        </div>
+
+        <p>
+          "Hi Indigo,
+
+            I just wanted to share how it all began. When I first added you on the Discord RP server 
+            I was quite often seeing you in the voice channel and I definitely wanted to talk to you 
+            at that point, just didn't want to intrude or upset anyone. So when I actually did get the
+             opportunity to get to know you on that server that’s when it all really changed.
+
+        </p>
+
+        <p>
+            Ever since we started up I’ve been looking forward to hearing your 
+            voice and having our evening chats every day. 
+            It’s been a long time since I've felt that way really, that instant
+            sense of ease and comfort with someone you didn't think you'd be having that with.
+
+        </p>
+
+        <p>
+            I hope how you treat me doesn't change and that things don't get awkward between us 
+            now that I’ve said this. We're in completely different worlds and at different stages 
+            of life at the moment, I know that, but that's no barrier at all. I’m quite happy to 
+            wait until you’re ready to get to know me better too. For now I’m just happy to be able
+            to talk to you and play online games together. Here’s to hoping that there are 
+            more memories and stories to come for us.
+
+        </p>
+      </div>
+
+      <div class="divider pink" aria-hidden="true">
+        <span class="divider-icon">♥</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <footer class="sign-off">
+        <p class="sign-off-script">yours, always,</p>
+        <p class="sign-off-sender">— Blue</p>
+      </footer>
+    </article>
+
+    <section class="next-section">
+      <span class="up-next-label">UP NEXT ↓</span>
+      <p class="next-script">next — one small secret →</p>
+      <a href="scratch.html" class="btn-pill">ONE SMALL SECRET</a>
+    </section>
+  </main>
+</body>
+</html>

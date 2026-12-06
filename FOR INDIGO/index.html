@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi, Indigo ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #efe7ff;
+      --dot-color: rgba(154, 126, 214, 0.28);
+      --text-script: #8b55b8;
+      --text-heading: #1c1033;
+      --btn-grad: linear-gradient(90deg, #9d6be3 0%, #cf6eb7 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 56px;
+      color: #3a2d4d;
+      overflow-x: hidden;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(139, 85, 184, 0.12);
+      margin-bottom: 22px;
+    }
+
+    .top-badge .heart-icon {
+      color: #f48fb1;
+      font-size: 0.9rem;
+    }
+
+    .top-badge span:last-child {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #7c4db8;
+      text-transform: uppercase;
+    }
+
+    .greeting {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .greeting .pink-heart {
+      color: #f48fb1;
+      font-weight: 400;
+    }
+
+    .sub-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.65rem;
+      color: var(--text-script);
+      line-height: 1.3;
+      max-width: 390px;
+      margin-bottom: 34px;
+    }
+
+    /* Interactive Envelope Stage */
+    .envelope-stage {
+      perspective: 900px;
+      width: 290px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .envelope-motion {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease-out;
+      will-change: transform;
+    }
+
+    .envelope-svg {
+      width: 265px;
+      height: auto;
+      filter: drop-shadow(0 16px 26px rgba(133, 88, 178, 0.22));
+      transition: filter 0.25s ease;
+    }
+
+    .envelope-stage:hover .envelope-svg {
+      filter: drop-shadow(0 22px 32px rgba(207, 110, 183, 0.34));
+    }
+
+    .flap {
+      transform-origin: 140px 52px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-stage.opened .flap {
+      transform: rotateX(165deg);
+    }
+
+    .envelope-stage.opened .heart-seal {
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .tap-hint {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8c69bd;
+    }
+
+    /* Popup Note Card Before Music Page */
+    .note-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 22, 68, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .note-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .note-card {
+      background: #ffffff;
+      border-radius: 28px;
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(45, 20, 75, 0.28);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .note-overlay.show .note-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .note-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #9b68cc;
+      margin-bottom: 8px;
+    }
+
+    .note-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #8349b5;
+      margin-bottom: 12px;
+    }
+
+    .note-card p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #4a4258;
+      margin-bottom: 24px;
+    }
+
+    .note-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      display: inline-block;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 15px 24px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(169, 92, 186, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(169, 92, 186, 0.36);
+    }
+
+    .close-note-btn {
+      background: transparent;
+      border: none;
+      color: #8f7aa8;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <div class="top-badge">
+      <span class="heart-icon" aria-hidden="true">♥</span>
+      <span>A Little Present for Your</span>
+    </div>
+
+    <h1 class="greeting">Hi, Indigo <span class="pink-heart">♡</span></h1>
+    <p class="sub-script">I made this small things for you, Indigo — hope you like it.</p>
+
+    <div id="envelopeStage" class="envelope-stage" role="button" tabindex="0" aria-label="Open love letter envelope">
+      <div id="envelopeMotion" class="envelope-motion">
+        <!-- Sticker-style Pink Envelope with Heart 'L' Seal -->
+        <svg class="envelope-svg" viewBox="0 0 280 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- White sticker outline -->
+          <path d="M24 64 L140 16 L256 64 C264 68 268 76 268 85 L268 196 C268 206 260 214 250 214 L30 214 C20 214 12 206 12 196 L12 85 C12 76 16 68 24 64 Z"
+                fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+
+          <!-- Envelope base -->
+          <rect x="18" y="68" width="244" height="140" rx="16"
+                fill="#f9c9dc" stroke="#7d495d" stroke-width="4.5"/>
+
+          <!-- Bottom & side fold lines -->
+          <path d="M18 206 L118 128" stroke="#7d495d" stroke-width="4" stroke-linecap="round"/>
+          <path d="M262 206 L162 128" stroke="#7d495d" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 72 L140 154 L262 72" fill="#f5b8d0" stroke="#7d495d" stroke-width="4.5" stroke-linejoin="round"/>
+
+          <!-- Top opening flap -->
+          <g class="flap">
+            <path d="M20 70 L133 22 C137 20 143 20 147 22 L260 70 L140 132 Z"
+                  fill="#fbcfe0" stroke="#7d495d" stroke-width="4.5" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Heart Seal with letter L -->
+          <g class="heart-seal" style="transform-origin: 140px 126px;">
+            <path d="M140 164 C140 164 84 130 84 96 C84 78 98 66 115 66 C126 66 135 72 140 80 C145 72 154 66 165 66 C182 66 196 78 196 96 C196 130 140 164 140 164 Z"
+                  fill="#f38fb8" stroke="#7d495d" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M140 155 C140 155 93 125 93 97 C93 83 103 74 116 74 C126 74 134 80 140 89 C146 80 154 74 164 74 C177 74 187 83 187 97 C187 125 140 155 140 155 Z"
+                  fill="none" stroke="#ffd6e7" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <text x="140" y="124" text-anchor="middle" fill="#ffffff"
+                  font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="44">L</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <p class="tap-hint">Open It</p>
+  </main>
+
+  <!-- Letter / Note that appears before going to the music page -->
+  <div id="noteOverlay" class="note-overlay" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="note-card">
+      <p class="note-tag">♡ A LITTLE NOTE FIRST ♡</p>
+      <h2 id="noteTitle">Before the song plays...</h2>
+      <p>
+        I picked a song that reminds me of you. Take a breath, smile a little, and
+        let this next page play for you.
+      </p>
+      <div class="note-actions">
+        <a href="our-song.html" class="btn-pill">GO TO MUSIC →</a>
+        <button id="closeNoteBtn" class="close-note-btn" type="button">Close envelope</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("envelopeStage");
+    const motionBox = document.getElementById("envelopeMotion");
+    const noteOverlay = document.getElementById("noteOverlay");
+    const closeNoteBtn = document.getElementById("closeNoteBtn");
+
+    // Move & tilt smoothly when cursor hovers over the stage
+    stage.addEventListener("mousemove", (e) => {
+      const rect = stage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;   // -0.5 to 0.5
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;   // -0.5 to 0.5
+
+      const moveX = nx * 24;
+      const moveY = ny * 18;
+      const rotY = nx * 24;
+      const rotX = -ny * 20;
+      const rotZ = nx * 8;
+
+      motionBox.style.transform =
+        `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0) ` +
+        `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(1.04)`;
+    });
+
+    stage.addEventListener("mouseleave", () => {
+      motionBox.style.transform = "translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)";
+    });
+
+    function openEnvelope() {
+      stage.classList.add("opened");
+      setTimeout(() => {
+        noteOverlay.classList.add("show");
+      }, 420);
+    }
+
+    stage.addEventListener("click", openEnvelope);
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    closeNoteBtn.addEventListener("click", () => {
+      noteOverlay.classList.remove("show");
+      stage.classList.remove("opened");
+    });
+
+    noteOverlay.addEventListener("click", (e) => {
+      if (e.target === noteOverlay) {
+        noteOverlay.classList.remove("show");
+        stage.classList.remove("opened");
+      }
+    });
+  </script>
+</body>
+</html>

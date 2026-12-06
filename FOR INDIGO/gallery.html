@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Favourite Pictures ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  .side-back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 999;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      color: #9668c7;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(154, 126, 214, 0.14);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .side-back-btn:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 6px 16px rgba(154, 126, 214, 0.22);
+    }
+
+    .side-back-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 480px) {
+      .side-back-btn {
+        top: 16px;
+        left: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 0.92rem;
+      }
+    }
+    
+:root{--purple:#9060ca;--ink:#211633}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"DM Sans",sans-serif;text-align:center;
+background:radial-gradient(circle at 1px 1px,rgba(139,91,185,.13) 1.3px,transparent 1.6px) 0 0/26px 26px,
+linear-gradient(135deg,#f7e5fa 0%,#e8d7ff 55%,#e4d9ff 100%);overflow-x:hidden}
+.page{width:min(100%,760px);margin:auto;padding:68px 20px 45px}
+.script{font:600 23px "Dancing Script",cursive;color:#8962b7;margin:0 0 13px}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:13px 23px;border-radius:50px;background:rgba(255,255,255,.83);
+color:#8860bd;letter-spacing:2px;font-size:13px;font-weight:700;box-shadow:0 7px 20px #784ca01a}
+.pill span{color:#e78ab8;font-size:17px}
+h1{font:800 clamp(34px,6vw,46px)/1.12 "Playfair Display",serif;letter-spacing:-1px;margin:27px 0 14px}
+.subtitle{color:#655b73;font-size:16px;margin:0}
+.frame{width:min(410px,100%);margin:48px auto 0;position:relative;padding:48px 24px 27px;background:rgba(255,255,255,.91);
+border-radius:38px;box-shadow:0 13px 30px rgba(125,85,165,.17),0 0 0 10px rgba(255,255,255,.25)}
+.tape{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:80px;height:30px;border-radius:4px;
+background:repeating-linear-gradient(135deg,#d8c1ef 0 8px,#f5eafb 8px 16px);opacity:.95}
+.photo-box{width:100%;height:370px;background:linear-gradient(145deg,#f6e4f2,#e8d9fa);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:none}
+.photo-fallback{padding:25px;color:#8e6ab1;font:600 22px "Dancing Script",cursive}
+.count{margin:31px 0 7px;color:#8962bd;font-weight:700;letter-spacing:4px;font-size:14px}
+.caption{font:600 25px "Dancing Script",cursive;color:#8c62b8;margin:0;min-height:34px}
+.arrow{position:absolute;top:47%;width:58px;height:58px;border:0;border-radius:50%;background:rgba(255,255,255,.92);
+color:#9463c1;font-size:22px;cursor:pointer;box-shadow:0 5px 16px rgba(110,78,150,.10);transition:transform .2s}
+.arrow:hover{transform:scale(1.08)}.prev{left:-19px}.next{right:-19px}
+.thumbs{display:flex;justify-content:center;gap:12px;margin:30px auto 0}
+.thumb{width:54px;height:58px;padding:4px;border:2px solid transparent;border-radius:18px;background:rgba(255,255,255,.7);cursor:pointer}
+.thumb.active{border-color:#a779d2;background:#fff}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:none}
+.thumb .mini-fallback{height:100%;border-radius:12px;background:linear-gradient(140deg,#f3cfe7,#d9c5f2);display:grid;place-items:center;color:#fff;font-size:16px}
+.next-label{margin:51px 0 13px;color:#9b7ac1;letter-spacing:4px;font-size:13px;font-weight:700}
+.next-script{font:600 27px "Dancing Script",cursive;color:#9564c2;margin:0 0 26px}
+.cta{display:block;width:min(500px,100%);margin:auto;border:0;border-radius:50px;padding:19px 20px;color:#fff;font-size:15px;font-weight:700;
+background:linear-gradient(100deg,#9561d9,#cf76c9);box-shadow:0 10px 22px #9157be33;cursor:pointer;transition:transform .2s}
+.cta:hover{transform:translateY(-3px)}
+.flowers{position:fixed;pointer-events:none;font-size:24px;opacity:.8}.flower1{left:8%;top:41%}.flower2{right:12%;top:34%}
+
+@media(max-width:480px){.page{padding-top:54px}.frame{padding:38px 19px 24px;margin-top:40px}.photo-box{height:340px}.arrow{width:48px;height:48px}.prev{left:-17px}.next{right:-17px}.next-label{margin-top:42px}}
+</style>
+</head>
+<body> 
+  <a href="our-song.html" class="side-back-btn" aria-label="Go back">←</a>
+<span class="flowers flower1">🌸</span><span class="flowers flower2">🌷</span>
+<main class="page">
+  <p class="script">my favourite pictures of you</p>
+  <div class="pill"><span>♥</span> MY FAVOURITE GIRL</div>
+  <h1>every version of you,<br>my favourite</h1>
+  <p class="subtitle">every picture reminds me how lucky I am ♡</p>
+
+  <section class="frame" aria-label="Photo gallery">
+    <div class="tape"></div>
+    <button class="arrow prev" id="prev" aria-label="Previous photo">←</button>
+    <div class="photo-box">
+      <img id="mainPhoto" alt="Favourite memory">
+      <div class="photo-fallback" id="fallback">Add your favourite picture here ♡<br><small style="font:13px 'DM Sans'">Put photo1.jpg in the photos folder</small></div>
+    </div>
+    <button class="arrow next" id="next" aria-label="Next photo">→</button>
+    <p class="count" id="count">01 / 04</p>
+    <p class="caption" id="caption">this is the face I think about all day.</p>
+  </section>
+
+  <div class="thumbs" id="thumbs"></div>
+  <p class="next-label">UP NEXT ↓</p>
+  <p class="next-script">next — a little wheel of reasons ⟶</p>
+  <button class="cta" onclick="location.href='love-wheel.html'">SPIN FOR A REASON </button>
+</main>
+<script>
+const photos = [
+  {src:"indi.jpg",caption:"this is the face I think about all day."},
+  {src:"indig.jpg",caption:"Out of every shade of blue, you're still Blue's favorite."},
+  {src:"indigo.jpg",caption:"Obsessed with every detail of you—your eyes, brows, nose, lips, all of it."},
+  {src:"1.png",caption:"Our first game together—and the day I first heard your voice. Unforgettable."},
+  {src:"4.png",caption:"First time hearing your laugh in a horror game, with the cheerful Indigo I love seeing."}
+  
+  
+  
+  
+  
+];
+let current=0;
+const mainPhoto=document.getElementById("mainPhoto"), fallback=document.getElementById("fallback");
+const count=document.getElementById("count"), caption=document.getElementById("caption"), thumbs=document.getElementById("thumbs");
+function showPhoto(i){
+  current=(i+photos.length)%photos.length;
+  const p=photos[current];
+  mainPhoto.style.display="none"; fallback.style.display="block";
+  mainPhoto.onload=()=>{mainPhoto.style.display="block";fallback.style.display="none"};
+  mainPhoto.onerror=()=>{mainPhoto.style.display="none";fallback.style.display="block";fallback.innerHTML="Add your favourite picture here ♡<br><small style='font:13px DM Sans'>Save it as "+p.src+"</small>"};
+  mainPhoto.src=p.src;
+  count.textContent=String(current+1).padStart(2,"0")+" / "+String(photos.length).padStart(2,"0");
+  caption.textContent=p.caption;
+  [...thumbs.children].forEach((b,j)=>b.classList.toggle("active",j===current));
+}
+photos.forEach((p,i)=>{
+  const b=document.createElement("button");b.className="thumb";b.setAttribute("aria-label","Show photo "+(i+1));
+  const im=document.createElement("img");im.src=p.src;im.alt="";
+  const fb=document.createElement("div");fb.className="mini-fallback";fb.textContent="♡";
+  im.onload=()=>{im.style.display="block";fb.style.display="none"};
+  b.append(im,fb);b.onclick=()=>showPhoto(i);thumbs.appendChild(b);
+});
+document.getElementById("prev").onclick=()=>showPhoto(current-1);
+document.getElementById("next").onclick=()=>showPhoto(current+1);
+showPhoto(0);
+</script>
+</body>
+</html>
